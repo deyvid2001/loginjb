@@ -26,23 +26,42 @@
     }
 
     body {
-  margin: 0;
-  font-family: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+      margin: 0;
+      font-family: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
-  position: relative;
-  background-color: #f5eee6;
-  overflow: hidden;
+      position: relative;
+      background-color: #f5eee6;
+      overflow: hidden;
+}
+
+@keyframes slideInUp {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.campanha-slogan {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #999;
+
+  animation: slideInUp 3.4s ease-out forwards;
 }
 
 body::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("final.png");
+  background-image: url("papo.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
@@ -66,6 +85,13 @@ body::before {
 .fruta-item {
   position: absolute;
   pointer-events: auto;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.fruta-item.show {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .login-left,
@@ -76,7 +102,7 @@ body::before {
 
 .fruta-item img {
   width: 90px;
-  opacity: 0.3;
+  opacity: 0.5;
   filter: drop-shadow(0 8px 12px rgba(0,0,0,.25));
 }
 
@@ -142,7 +168,7 @@ body::before {
 
 .login-wrapper {
   width: 100%;
-  max-width: 960px;
+  max-width: 760px;
   background: rgba(255,255,255,0.96);
   backdrop-filter: blur(4px);
   border-radius: 18px;
@@ -172,9 +198,9 @@ body::before {
 
     .campanha-texto {
       margin-top: 18px;
-      font-size: 0.85rem;
+      font-size: 0.80rem;
       line-height: 1.5;
-      color: #7a654a;
+      color: #000000ff;
     }
 
     .login-right {
@@ -195,9 +221,11 @@ body::before {
       width: auto;
     }
 
+
+
     .login-title .campanha-slogan{
       margin-bottom: 22px;
-      color: #ff0000ff
+      color: #f50000ff
     }
 
     .login-title h1 {
@@ -205,12 +233,6 @@ body::before {
       font-weight: 500;
       color: #777;
       margin: 0;
-    }
-
-    .campanha-slogan {
-      margin: 4px 0 0;
-      font-size: 0.8rem;
-      color: #999;
     }
 
     .input-group-login {
@@ -456,4 +478,17 @@ body::before {
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script> <!-- [web:16] -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script> <!-- [web:2] -->
 </body>
+
+<script>
+  $(function () {
+    var delayInicial = 800;    // tempo para começar (ms)
+    var passo = 300;           // espaço entre uma fruta e outra (ms)
+
+    $('.fruta-item').each(function (i, el) {
+      setTimeout(function () {
+        $(el).addClass('show');
+      }, delayInicial + i * passo);
+    });
+  });
+</script>
 </html>
