@@ -195,8 +195,9 @@ body::before {
       width: auto;
     }
 
-    .login-title {
+    .login-title .campanha-slogan{
       margin-bottom: 22px;
+      color: #ff0000ff
     }
 
     .login-title h1 {
@@ -387,7 +388,7 @@ body::before {
 </div>
 
     <div class="login-left">
-      <img src="logo_2025.png" alt="Um legado de excelência.">
+      <img src="loglog.png" alt="Um legado de excelência.">
 
       <p class="campanha-texto">
         Nordeste, terra fértil em cores, sabores e histórias.  
