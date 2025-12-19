@@ -33,11 +33,21 @@
   align-items: center;
   justify-content: center;
 
+  position: relative;
   background-color: #f5eee6;
-  background-image: url("nordeste_fundo.png");
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("papo.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
+  opacity: 1;
+  z-index: -1;
 }
 
 .login-wrapper {
@@ -92,17 +102,32 @@
   transform: translateX(-50%) translateY(-4px);
 }
 
-.fruta-1 { top: 5%; left: 1%; }
-.fruta-2 { top: 5%; left: 40%; transform: translateX(-50%); }
-.fruta-3 { bottom: -25px; left: 35% }
-.fruta-4 { top: 35%; left: 10px; }
-.fruta-5 { bottom: -30px; left: 60%; }
-.fruta-6 { bottom: -30px; left: 10px; }
-.fruta-7 { bottom: -35px; right: 0; }
-.fruta-8 { bottom: -50px; left: 15%; }
-.fruta-9 { bottom: -30px; right: 15%; }
-.fruta-10 { bottom: -25px; left: 30%; transform: translateX(-50%); }
-.fruta-11 { top: 30%; left: 33%; }
+.tip-left::after {
+  top: 30%;
+  right: 20%;
+  left: auto;
+  bottom: auto;
+  transform: translateY(-50%) translateX(-8px);
+}
+
+.tip-bottom::after {
+  left: 80%;
+  top: 100%;
+  bottom: auto;
+  transform: translateX(-50%) translateY(8px);
+}
+
+.fruta-1  { bottom: -7%;   left: -5%; }
+.fruta-2  { top: 8%;   left: 45%; }
+.fruta-3  { top: 12%;  right: 8%; }
+.fruta-4  { top: 40%;  left: 3%; }
+.fruta-5  { top: -5%;  right: 2%; }
+.fruta-6  { bottom: -7%;  right: 15%; }
+.fruta-7  { top: -2%; left: -2%; }
+.fruta-8  { bottom: -5%; left: 40%; }
+.fruta-9  { bottom: -5%; right: -2%; }
+.fruta-10 { bottom: 20%; left: 20%; }
+.fruta-11 { top: 25%;  right: 30%; }
 
 
 .login-wrapper {
@@ -328,19 +353,19 @@
   <div class="fruta-item fruta-4" data-fruta="Umbu Cajá - Bahia">
     <img src="frutas/umbu_caja.png" alt="Umbu Cajá">
   </div>
-  <div class="fruta-item fruta-5" data-fruta="Melão - Rio Grande do Norte">
+  <div class="fruta-item fruta-5 tip-bottom" data-fruta="Melão - Rio Grande do Norte">
     <img src="frutas/melao.png" alt="Melão">
   </div>
   <div class="fruta-item fruta-6" data-fruta="Bacuri - Maranhão">
     <img src="frutas/bacuri.png" alt="Bacuri">
   </div>
-  <div class="fruta-item fruta-7" data-fruta="Laranja - Sergipe">
+  <div class="fruta-item fruta-7 tip-bottom" data-fruta="Laranja - Sergipe">
     <img src="frutas/laranja.png" alt="Laranja">
   </div>
   <div class="fruta-item fruta-8" data-fruta="Uva - Pernambuco">
     <img src="frutas/uva.png" alt="Uva">
   </div>
-  <div class="fruta-item fruta-9" data-fruta="Pinha - Paraíba">
+  <div class="fruta-item fruta-9 tip-left" data-fruta="Pinha - Paraíba">
     <img src="frutas/pinha.png" alt="Pinha">
   </div>
   <div class="fruta-item fruta-10" data-fruta="Jaca - Alagoas">
