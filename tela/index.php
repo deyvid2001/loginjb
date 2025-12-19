@@ -42,7 +42,7 @@ body::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("papo.png");
+  background-image: url("final.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
@@ -128,14 +128,14 @@ body::before {
 }
 
 .fruta-1  { bottom: -7%;   left: 0%; }
-.fruta-2  { bottom: -5%;   left: 25%; }
-.fruta-3  { top: 35%;  left: 40%; }
+.fruta-2  { bottom: -7%;   left: 25%; }
+.fruta-3  { top: -5%;  left: 20%; }
 .fruta-4  { top: 40%;  left: -5%; }
 .fruta-5  { top: -5%;  right: -2%; }
 .fruta-6  { bottom: -7%;  right: 15%; }
 .fruta-7  { top: -2%; left: -2%; }
-.fruta-8  { bottom: -5%; left: 44%; }
-.fruta-9  { bottom: -5%; right: -2%; }
+.fruta-8  { bottom: -7%; left: 44%; }
+.fruta-9  { bottom: -5%; right: -3%; }
 .fruta-10 { bottom: -7%; left: 10%; }
 .fruta-11 { top: -5%;  right: 46%; }
 
@@ -357,7 +357,7 @@ body::before {
   <div class="fruta-item fruta-2" data-fruta="Mangaba - Alagoas">
     <img src="frutas/mangaba.png" alt="Mangaba">
   </div>
-  <div class="fruta-item fruta-3" data-fruta="Graviola - Paraíba">
+  <div class="fruta-item fruta-3 tip-bottom" data-fruta="Graviola - Paraíba">
     <img src="frutas/graviola.png" alt="Graviola">
   </div>
   <div class="fruta-item fruta-4 tip-right" data-fruta="Umbu Cajá - Bahia">
