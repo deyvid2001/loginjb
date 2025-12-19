@@ -76,10 +76,13 @@ body::before {
 
 .fruta-item img {
   width: 90px;
-  opacity: 0.50;
+  opacity: 0.3;
   filter: drop-shadow(0 8px 12px rgba(0,0,0,.25));
 }
 
+.fruta-item:hover img {
+  opacity: 1;        
+}
 .fruta-item::after {
   content: attr(data-fruta);
   position: absolute;
@@ -102,6 +105,13 @@ body::before {
   transform: translateX(-50%) translateY(-4px);
 }
 
+.tip-right::after {
+  top: 50%;
+  left: 120%;
+  bottom: auto;
+  transform: translateY(-50%) translateX(8px);
+}
+
 .tip-left::after {
   top: 30%;
   right: 20%;
@@ -117,17 +127,17 @@ body::before {
   transform: translateX(-50%) translateY(8px);
 }
 
-.fruta-1  { bottom: -7%;   left: -5%; }
-.fruta-2  { top: 8%;   left: 45%; }
-.fruta-3  { top: 12%;  right: 8%; }
-.fruta-4  { top: 40%;  left: 3%; }
-.fruta-5  { top: -5%;  right: 2%; }
+.fruta-1  { bottom: -7%;   left: 0%; }
+.fruta-2  { bottom: -5%;   left: 25%; }
+.fruta-3  { top: 35%;  left: 40%; }
+.fruta-4  { top: 40%;  left: -5%; }
+.fruta-5  { top: -5%;  right: -2%; }
 .fruta-6  { bottom: -7%;  right: 15%; }
 .fruta-7  { top: -2%; left: -2%; }
-.fruta-8  { bottom: -5%; left: 40%; }
+.fruta-8  { bottom: -5%; left: 44%; }
 .fruta-9  { bottom: -5%; right: -2%; }
-.fruta-10 { bottom: 20%; left: 20%; }
-.fruta-11 { top: 25%;  right: 30%; }
+.fruta-10 { bottom: -7%; left: 10%; }
+.fruta-11 { top: -5%;  right: 46%; }
 
 
 .login-wrapper {
@@ -350,10 +360,10 @@ body::before {
   <div class="fruta-item fruta-3" data-fruta="Graviola - Paraíba">
     <img src="frutas/graviola.png" alt="Graviola">
   </div>
-  <div class="fruta-item fruta-4" data-fruta="Umbu Cajá - Bahia">
+  <div class="fruta-item fruta-4 tip-right" data-fruta="Umbu Cajá - Bahia">
     <img src="frutas/umbu_caja.png" alt="Umbu Cajá">
   </div>
-  <div class="fruta-item fruta-5 tip-bottom" data-fruta="Melão - Rio Grande do Norte">
+  <div class="fruta-item fruta-5 tip-left" data-fruta="Melão - Rio Grande do Norte">
     <img src="frutas/melao.png" alt="Melão">
   </div>
   <div class="fruta-item fruta-6" data-fruta="Bacuri - Maranhão">
@@ -371,7 +381,7 @@ body::before {
   <div class="fruta-item fruta-10" data-fruta="Jaca - Alagoas">
     <img src="frutas/jaca.png" alt="Jaca">
   </div>
-  <div class="fruta-item fruta-11" data-fruta="Maracujá da Caatinga - Piauí">
+  <div class="fruta-item fruta-11 tip-bottom" data-fruta="Maracujá da Caatinga - Piauí">
     <img src="frutas/maracuja_caatinga.png" alt="Maracujá da Caatinga">
   </div>
 </div>
