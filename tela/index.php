@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>SIG JB - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"> <!-- [web:2] -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet"> <!-- [web:2] -->
+
+  <style>
+    :root {
+      --primary: #1573ff;
+      --bg-card: #ffffff;
+      --bg-page: #f5eee6;
+      --input-bg: #e6e6e6;
+      --text-light: #888;
+      --radius-card: 18px;
+      --shadow-card: 0 18px 35px rgba(0,0,0,.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+  margin: 0;
+  font-family: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #f5eee6;
+  background-image: url("nordeste_fundo.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+.login-wrapper {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.frutas-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fruta-item {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.login-left,
+.login-right {
+  position: relative;
+  z-index: 1;
+}
+
+.fruta-item img {
+  width: 90px;
+  opacity: 0.50;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.25));
+}
+
+.fruta-item::after {
+  content: attr(data-fruta);
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%) translateY(-8px);
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+.fruta-item:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.fruta-1 { top: 5%; left: 1%; }
+.fruta-2 { top: 5%; left: 40%; transform: translateX(-50%); }
+.fruta-3 { bottom: -25px; left: 35% }
+.fruta-4 { top: 35%; left: 10px; }
+.fruta-5 { bottom: -30px; left: 60%; }
+.fruta-6 { bottom: -30px; left: 10px; }
+.fruta-7 { bottom: -35px; right: 0; }
+.fruta-8 { bottom: -50px; left: 15%; }
+.fruta-9 { bottom: -30px; right: 15%; }
+.fruta-10 { bottom: -25px; left: 30%; transform: translateX(-50%); }
+.fruta-11 { top: 30%; left: 33%; }
+
+
+.login-wrapper {
+  width: 100%;
+  max-width: 960px;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(4px);
+  border-radius: 18px;
+  box-shadow: 0 18px 35px rgba(0,0,0,.08);
+  padding: 32px 40px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  column-gap: 32px;
+}
+
+    .login-left {
+        position: relative;
+        border-right: 1px solid rgba(0,0,0,.05);
+        padding-right: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .login-left img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .campanha-texto {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #7a654a;
+    }
+
+    .login-right {
+      padding-left: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-logo {
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .brand-logo img {
+      height: 80px;
+      width: auto;
+    }
+
+    .login-title {
+      margin-bottom: 22px;
+    }
+
+    .login-title h1 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #777;
+      margin: 0;
+    }
+
+    .campanha-slogan {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    .input-group-login {
+      margin-bottom: 14px;
+    }
+
+    .input-group-login .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    .input-group-login input {
+      width: 100%;
+      border-radius: 40px;
+      border: none;
+      padding: 12px 18px 12px 40px;
+      background: var(--input-bg);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input-group-login input::placeholder {
+      color: #aaa;
+    }
+
+    .input-help {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .btn-login {
+      width: 100%;
+      border-radius: 40px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 24px rgba(21,115,255,.35);
+      transition: background .2s, transform .1s, box-shadow .2s;
+    }
+
+    .btn-login:hover {
+      background: #0f63dd;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(21,115,255,.4);
+    }
+
+    .link-forgot {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: #777;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .link-forgot i {
+      margin-right: 8px;
+      font-size: 0.9rem;
+    }
+
+    .faixa-frutas {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0,0,0,.05);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.75rem;
+      color: #8b704f;
+    }
+
+    .faixa-frutas span::before {
+      content: "• ";
+    }
+
+    .login-footer {
+      margin-top: 30px;
+      font-size: 0.78rem;
+      color: #666;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      row-gap: 10px;
+    }
+
+    .login-footer .version {
+      color: #26a442;
+      font-weight: 500;
+    }
+
+    .badge-cor-ano {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #d9e7f0; /* aproximação da Pantone® 11-4291 */
+      color: #355067;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 900px) {
+      .login-wrapper {
+        grid-template-columns: 1fr;
+        row-gap: 30px;
+        padding: 32px 20px;
+      }
+      .login-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(0,0,0,.05);
+        padding-right: 0;
+        padding-bottom: 24px;
+      }
+      .login-right {
+        padding-left: 0;
+        padding-top: 8px;
+      }
+      .brand-logo {
+        justify-content: center;
+      }
+      .login-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrapper">
+
+    <div class="frutas-bg">
+  <div class="fruta-item fruta-1" data-fruta="Caju - Ceará">
+    <img src="frutas/caju.png" alt="Caju">
+  </div>
+  <div class="fruta-item fruta-2" data-fruta="Mangaba - Alagoas">
+    <img src="frutas/mangaba.png" alt="Mangaba">
+  </div>
+  <div class="fruta-item fruta-3" data-fruta="Graviola - Paraíba">
+    <img src="frutas/graviola.png" alt="Graviola">
+  </div>
+  <div class="fruta-item fruta-4" data-fruta="Umbu Cajá - Bahia">
+    <img src="frutas/umbu_caja.png" alt="Umbu Cajá">
+  </div>
+  <div class="fruta-item fruta-5" data-fruta="Melão - Rio Grande do Norte">
+    <img src="frutas/melao.png" alt="Melão">
+  </div>
+  <div class="fruta-item fruta-6" data-fruta="Bacuri - Maranhão">
+    <img src="frutas/bacuri.png" alt="Bacuri">
+  </div>
+  <div class="fruta-item fruta-7" data-fruta="Laranja - Sergipe">
+    <img src="frutas/laranja.png" alt="Laranja">
+  </div>
+  <div class="fruta-item fruta-8" data-fruta="Uva - Pernambuco">
+    <img src="frutas/uva.png" alt="Uva">
+  </div>
+  <div class="fruta-item fruta-9" data-fruta="Pinha - Paraíba">
+    <img src="frutas/pinha.png" alt="Pinha">
+  </div>
+  <div class="fruta-item fruta-10" data-fruta="Jaca - Alagoas">
+    <img src="frutas/jaca.png" alt="Jaca">
+  </div>
+  <div class="fruta-item fruta-11" data-fruta="Maracujá da Caatinga - Piauí">
+    <img src="frutas/maracuja_caatinga.png" alt="Maracujá da Caatinga">
+  </div>
+</div>
+
+    <div class="login-left">
+      <img src="logo_2025.png" alt="Um legado de excelência.">
+
+      <p class="campanha-texto">
+        Nordeste, terra fértil em cores, sabores e histórias.  
+        Em 2026, celebramos as raízes e os caminhos da Gráfica JB
+        com uma homenagem a cada fruta, a cada estado, a cada inspiração.
+      </p>
+    </div>
+
+    <div class="login-right">
+      <div class="brand-logo">
+        <img src="logo_jb_azul.png" alt="Gráfica JB">
+      </div>
+
+      <div class="login-title">
+        <p class="campanha-slogan">
+          Impressões que nascem da terra e ganham o Nordeste.
+        </p>
+      </div>
+
+      <form method="post" action="valida.php">
+        <div class="input-group-login position-relative">
+          <span class="input-icon">
+            <span class="fas fa-user"></span>
+          </span>
+          <input type="text" name="usuario" placeholder="Nome" autocomplete="username">
+        </div>
+
+        <div class="input-group-login position-relative">
+          <span class="input-icon">
+            <span class="fas fa-lock"></span>
+          </span>
+          <input type="password" name="senha" placeholder="Senha" autocomplete="current-password">
+        </div>
+
+        <div class="input-help">
+          Sua senha é criptografada e totalmente segura
+        </div>
+
+        <button type="submit" class="btn-login">
+          ACESSAR
+        </button>
+      </form>
+
+      <div class="link-forgot">
+        <i class="fas fa-lock"></i>
+        <span>Esqueci minha senha</span>
+      </div>
+      <div class="login-footer">
+        <div>
+          <span class="mr-1">💻</span>
+          <span>Acesso via Windows</span>
+        </div>
+        <div class="d-flex align-items-center">
+          <span class="version">
+            v3.3.5 / bc4629fec
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JS (opcional) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script> <!-- [web:2] -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script> <!-- [web:16] -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script> <!-- [web:2] -->
+</body>
+</html>
