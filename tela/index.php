@@ -168,7 +168,7 @@ body::before {
 
 .login-wrapper {
   width: 100%;
-  max-width: 760px;
+  max-width: 750px;
   background: rgba(255,255,255,0.96);
   backdrop-filter: blur(4px);
   border-radius: 18px;
@@ -337,7 +337,7 @@ body::before {
     .badge-cor-ano {
       padding: 4px 10px;
       border-radius: 999px;
-      background: #d9e7f0; /* aproximação da Pantone® 11-4291 */
+      background: #d9e7f0;
       color: #355067;
       font-size: 0.7rem;
       font-weight: 500;
@@ -481,14 +481,54 @@ body::before {
 
 <script>
   $(function () {
-    var delayInicial = 800;    // tempo para começar (ms)
-    var passo = 300;           // espaço entre uma fruta e outra (ms)
+    var delayInicial = 800;
+    var passo = 300;
 
+    // animação inicial das frutas
     $('.fruta-item').each(function (i, el) {
       setTimeout(function () {
         $(el).addClass('show');
       }, delayInicial + i * passo);
     });
+
+    var maxOffsetX = 60; // pixels
+    var maxOffsetY = 40; // pixels
+
+    function mexerFrutas() {
+      $('.fruta-item').each(function () {
+        var offsetX = (Math.random() * 2 - 1) * maxOffsetX;
+        var offsetY = (Math.random() * 2 - 1) * maxOffsetY;
+
+        var $this = $(this);
+        if (!$this.data('base-transform')) {
+          var current = $this.css('transform');
+          if (!current || current === 'none') {
+            current = '';
+          }
+          $this.data('base-transform', current);
+        }
+
+        var base = $this.data('base-transform') || '';
+        $this.css('transform', base + ' translate(' + offsetX + 'px,' + offsetY + 'px)');
+      });
+    }
+
+    function resetFrutas() {
+      $('.fruta-item').each(function () {
+        var $this = $(this);
+        var base = $this.data('base-transform') || '';
+        $this.css('transform', base);
+      });
+    }
+
+    // --------- DISPARAR AO DIGITAR ---------
+    $('input[name="usuario"], input[name="senha"]').on('input', function () {
+      mexerFrutas();
+      // se quiser que volte depois de um tempo:
+      // clearTimeout(window._resetFrutasTimer);
+      // window._resetFrutasTimer = setTimeout(resetFrutas, 400);
+    });
   });
 </script>
+
 </html>
