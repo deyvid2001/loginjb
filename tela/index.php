@@ -53,7 +53,6 @@
   margin: 4px 0 0;
   font-size: 0.8rem;
   color: #999;
-
   animation: slideInUp 3.4s ease-out forwards;
 }
 
@@ -169,8 +168,8 @@ body::before {
 .login-wrapper {
   width: 100%;
   max-width: 750px;
-  background: rgba(255,255,255,0.96);
-  backdrop-filter: blur(4px);
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(px);
   border-radius: 18px;
   box-shadow: 0 18px 35px rgba(0,0,0,.08);
   padding: 32px 40px;
@@ -221,11 +220,9 @@ body::before {
       width: auto;
     }
 
-
-
     .login-title .campanha-slogan{
       margin-bottom: 22px;
-      color: #f50000ff
+      color: #362602a6
     }
 
     .login-title h1 {
@@ -411,17 +408,11 @@ body::before {
 
     <div class="login-left">
       <img src="loglog.png" alt="Um legado de excelência.">
-
-      <p class="campanha-texto">
-        Nordeste, terra fértil em cores, sabores e histórias.  
-        Em 2026, celebramos as raízes e os caminhos da Gráfica JB
-        com uma homenagem a cada fruta, a cada estado, a cada inspiração.
-      </p>
     </div>
 
     <div class="login-right">
       <div class="brand-logo">
-        <img src="logo_jb_azul.png" alt="Gráfica JB">
+        <img src="back.png" alt="Gráfica JB">
       </div>
 
       <div class="login-title">
@@ -473,10 +464,9 @@ body::before {
     </div>
   </div>
 
-  <!-- JS (opcional) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script> <!-- [web:2] -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script> <!-- [web:16] -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script> <!-- [web:2] -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 <script>
@@ -484,15 +474,14 @@ body::before {
     var delayInicial = 800;
     var passo = 300;
 
-    // animação inicial das frutas
     $('.fruta-item').each(function (i, el) {
       setTimeout(function () {
         $(el).addClass('show');
       }, delayInicial + i * passo);
     });
 
-    var maxOffsetX = 60; // pixels
-    var maxOffsetY = 40; // pixels
+    var maxOffsetX = 60;
+    var maxOffsetY = 40;
 
     function mexerFrutas() {
       $('.fruta-item').each(function () {
@@ -520,13 +509,8 @@ body::before {
         $this.css('transform', base);
       });
     }
-
-    // --------- DISPARAR AO DIGITAR ---------
     $('input[name="usuario"], input[name="senha"]').on('input', function () {
       mexerFrutas();
-      // se quiser que volte depois de um tempo:
-      // clearTimeout(window._resetFrutasTimer);
-      // window._resetFrutasTimer = setTimeout(resetFrutas, 400);
     });
   });
 </script>
